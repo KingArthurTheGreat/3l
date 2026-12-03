@@ -70,16 +70,16 @@ char pushBack(deque *deque,int a)//добавление элемента впе�
     if(empty == 1)
     {
         createNode(deque,'f');
-        deque->front_index = -1;
-        deque->back_index = 0;
+        deque->first_node = -1;
+        deque->last_node = 0;
     }
-    if (deque->back_index == 16)
+    if (deque->last_node == 16)
     {
         createNode(deque,'b');
-        deque->back_index=0;
+        deque->last_node=0;
     }
-    deque->last_node->data[deque->back_index]=a;
-    deque->back_index++;
+    deque->last_node->data=a;
+    deque->last_node++;
 }
 
 char pushForward(deque *deque,int a)//добавление элемента вперед
@@ -87,14 +87,19 @@ char pushForward(deque *deque,int a)//добавление элемента вп
     if(empty == 1)
     {
         createNode(deque,'f');
-        deque->front_index = 15;
-        deque->back_index = 16;
+        deque->first_node = 15;
+        deque->last_node = 16;
     }
-    if (deque->front_index == -1)
+    if (deque->first_node == -1)
     {
         createNode(deque,'f');
-        deque->back_index=0;
+        deque->last_node=0;
     }
-    deque->first_node->data[deque->front_index]=a;
-    deque->front_index--;
+    deque->first_node->data=a;
+    deque->first_node--;
+}
+
+int getElement(deque* deque, int)
+{
+
 }

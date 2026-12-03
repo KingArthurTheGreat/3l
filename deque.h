@@ -21,10 +21,10 @@ typedef struct deque
 }deque;
 
 char empty(deque* deque);
-char pushBack(deque *deque, int a );
-char popBack(deque *deque);
-char pushForward(deque *deque, int a);
-char popForward(deque *deque);
+int pushBack(deque *deque, int a );
+int popBack(deque *deque);
+int pushForward(deque *deque, int a);
+int popForward(deque *deque);
 static char createNode(deque *deque, char side);
 static char deleteNode(deque *deque,char side);
 #endif
