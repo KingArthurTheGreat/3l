@@ -2,29 +2,33 @@
 #define DEQUE_H
 #define BLOCK_SIZE 16
 
-
 typedef struct node
 {
-
     int data;
-    node *prev;
-    node *next;
-    
-}node;
+    struct node *prev;
+    struct node *next;
+} node;
 
 typedef struct deque
 {
+    node *first_node;
+    node *last_node;
+} deque;
 
-    node* first_node;
-    node* last_node;
 
-}deque;
 
-char empty(deque* deque);
-int pushBack(deque *deque, int a );
-int popBack(deque *deque);
-int pushForward(deque *deque, int a);
-int popForward(deque *deque);
-static char createNode(deque *deque, char side);
-static char deleteNode(deque *deque,char side);
+char empty(deque *deque);
+
+char pushBack(deque *deque, int a);
+char pushForward(deque *deque, int a);
+
+char popBack(deque *deque,int*a);
+char popForward(deque *deque,int*a);
+
+char getElement(deque *deque, int number, int *el);
+
+char swapElements(deque *deque, int l, int r);
+void clearDeque(deque *deque);
+void printDeque(deque *deque);
+
 #endif
