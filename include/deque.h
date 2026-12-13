@@ -28,6 +28,5 @@ char getElement(deque *deque, int number, int *el);
 
 char swapElements(deque *deque, int l, int r);
 void clearDeque(deque *deque);
-void printDeque(deque *deque);
 
 #endif

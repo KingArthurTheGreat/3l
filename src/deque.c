@@ -73,7 +73,7 @@ static char deleteNode(deque *deque, char side)//0 ошибка с аргуме�
     return 1;
 }
 
-char pushBack(deque *deque, int a)//элемент вперед помещаем
+char pushBack(deque *deque, int a)//элемент назад помещаем
 {
     if (!createNode(deque, 'b'))
         return 0;
@@ -81,7 +81,7 @@ char pushBack(deque *deque, int a)//элемент вперед помещаем
     return 1;
 }
 
-char pushForward(deque *deque, int a)//элемент назад помещаем
+char pushForward(deque *deque, int a)//элемент вперед помещаем
 {
     if (!createNode(deque, 'f'))
         return 0;
@@ -182,12 +182,3 @@ void clearDeque(deque *deque)
         deleteNode(deque, 'f');
 }
 
-void printDeque(deque *deque)
-{
-    if (deque != NULL)
-    {
-        for (node *a = deque->first_node; a != NULL; a = a->next)
-            printf("%d%s", a->data, a->next == NULL ? "" : " ");
-    }
-    putchar('\n');
-}

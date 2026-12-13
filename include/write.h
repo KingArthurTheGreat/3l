@@ -3,7 +3,9 @@
 #include <stdio.h>
 #include "deque.h"
 
-int writeToDeque( deque *deque, FILE *stream);
+void CursorToEndOfLine(FILE *stream);
+int writeToDeque(deque *deque, FILE *stream);
+void writeFromDeque(deque *deque, FILE *stream);
 
 FILE *createFile(void);
 

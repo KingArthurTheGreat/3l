@@ -4,14 +4,20 @@
 void bubbleSort(deque *deque)
 {
     int i = 0;
+    int len = 0;
     int first,second;
     char flag = 1;
+    while(getElement(deque, i+1 ,&second))
+    {
+        len++;
+        i++;
+    }
     while(flag)
     {
         flag = 0;
         i=0;
         getElement(deque,i,&first);
-        while(getElement(deque, i+1 ,&second))
+        while(i < len && getElement(deque, i+1 ,&second))
         {
             if(first>second)
             {
@@ -22,6 +28,7 @@ void bubbleSort(deque *deque)
                 first=second;
             i++;
         }
+        len--;
     }
 }
 
