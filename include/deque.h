@@ -1,32 +1,25 @@
 #ifndef DEQUE_H
 #define DEQUE_H
+#include <stdbool.h>
 
-typedef struct node
-{
-    int data;
-    struct node *prev;
-    struct node *next;
-} node;
+typedef struct node node;
 
-typedef struct deque
-{
-    node *first_node;
-    node *last_node;
-} deque;
+typedef struct deque deque;
 
+deque *createDeque(void);
+void destroyDeque(deque *deque);
 
+bool empty(deque *deque);
 
-char empty(deque *deque);
+bool pushBack(deque *deque, int a);
+bool pushForward(deque *deque, int a);
 
-char pushBack(deque *deque, int a);
-char pushForward(deque *deque, int a);
+bool popBack(deque *deque,int*a);
+bool popForward(deque *deque,int*a);
 
-char popBack(deque *deque,int*a);
-char popForward(deque *deque,int*a);
+bool getElement(deque *deque, int number, int *el);
 
-char getElement(deque *deque, int number, int *el);
-
-char swapElements(deque *deque, int l, int r);
+bool swapElements(deque *deque, int l, int r);
 void clearDeque(deque *deque);
 
 #endif

@@ -2,20 +2,57 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-char empty(deque *deque)
+struct node
+{
+    int data;
+    struct node *prev;
+    struct node *next;
+};
+struct deque
+{
+    node *first_node;
+    node *last_node;
+};
+
+deque *createDeque(void)
+{
+    deque *d =(deque *)malloc(sizeof(*d));
+    if (d == NULL)
+        return NULL;
+
+    d->first_node = NULL;
+    d->last_node = NULL;
+    return d;
+}
+
+bool empty(deque *deque)
 {
     return deque == NULL || deque->first_node == NULL;//если не иниициализировал дэк или он реально пустой
 }
 
+static bool deleteNode(deque *deque, char side);
+
+void clearDeque(deque *deque)
+{
+    while (!empty(deque))
+        deleteNode(deque, 'f');
+}
+
+void destroyDeque(deque *d)
+{
+    clearDeque(d);
+    free(d);
+}
+
 //чувак которому свят рассказывал говорил, что начинка дэка должна быть спрятана от конечного юзера, и он не должен ей пользоваться, поэтому статик
 //создать узел, 0 ошибка, 1 - все норм
-static char createNode(deque *deque, char side)
+static bool createNode(deque *deque, char side)
 {
     if (deque == NULL || (side != 'b' && side != 'f'))
     {
-        return 0;
+        return false;
     }
-    node *a = malloc(sizeof(*a));
+    node *a = (node *)malloc(sizeof(*a));
     if (a == NULL)
     {
         puts("АЛАРМ, ПАМЯТЬ КАПУТ");
@@ -41,14 +78,14 @@ static char createNode(deque *deque, char side)
         if (deque->last_node == NULL)
             deque->last_node = deque->first_node;
     }
-    return 1;
+    return true;
 }
 
-static char deleteNode(deque *deque, char side)//0 ошибка с аргументами, 1 - все норм
+static bool deleteNode(deque *deque, char side)//0 ошибка с аргументами, 1 - все норм
 {
     if (empty(deque) || (side != 'b' && side != 'f'))
     {
-        return 0;
+        return false;
     }
     if (side == 'b')
     {
@@ -70,50 +107,50 @@ static char deleteNode(deque *deque, char side)//0 ошибка с аргуме�
             deque->last_node = NULL;
         free(suply);
     }
-    return 1;
+    return true;
 }
 
-char pushBack(deque *deque, int a)//элемент назад помещаем
+bool pushBack(deque *deque, int a)//элемент назад помещаем
 {
     if (!createNode(deque, 'b'))
-        return 0;
+        return false;
     deque->last_node->data = a;
-    return 1;
+    return true;
 }
 
-char pushForward(deque *deque, int a)//элемент вперед помещаем
+bool pushForward(deque *deque, int a)//элемент вперед помещаем
 {
     if (!createNode(deque, 'f'))
-        return 0;
+        return false;
     deque->first_node->data = a;
-    return 1;
+    return true;
 }
 
-char popForward(deque *deque, int*a)//0 если пустой, 1 если вернул элемент по указателю
+bool popForward(deque *deque, int*a)//0 если пустой, 1 если вернул элемент по указателю
 {
     if (empty(deque))
     {
-        return 0;
+        return false;
     }
     *a = deque->first_node->data;
     deleteNode(deque, 'f');
-    return 1;
+    return true;
 }
 
-char popBack(deque *deque,int* a)//0 если пустой, 1 если вернул элемент по указателю
+bool popBack(deque *deque,int* a)//0 если пустой, 1 если вернул элемент по указателю
 {
     if (empty(deque))
     {
-        return 0;
+        return false;
     }
     *a = deque->last_node->data;
     deleteNode(deque, 'b');
-    return 1;
+    return true;
 }
 
-char getElement(deque*deque, int number, int* el)//получаем значение элемента по номеру. если номер от 0 до размера дэка то 1, иначе 0(отриц номер и т.п)
+bool getElement(deque*deque, int number, int* el)//получаем значение элемента по номеру. если номер от 0 до размера дэка то 1, иначе 0(отриц номер и т.п)
 {
-    char flag = 1;
+    char flag = true;
     struct deque temp = {0};
     int element;
     while(number > 0 && popForward(deque,&element))
@@ -125,7 +162,7 @@ char getElement(deque*deque, int number, int* el)//получаем значен
     if(number == 0 && !empty(deque))
         *el = deque->first_node->data;
     else
-        flag = 0;
+        flag = false;
 
     while(popBack(&temp,&element))
         pushForward(deque,element);
@@ -133,15 +170,15 @@ char getElement(deque*deque, int number, int* el)//получаем значен
     return(flag);
 }
 
-char swapElements(deque *deque, int l, int r)//меняю 2 элемента местами
+bool swapElements(deque *deque, int l, int r)//меняю 2 элемента местами
 {
     if (empty(deque) || l > r || l < 0)
-        return(0);
+        return(false);
 
     struct deque temp = {0};
     int element, left = 0, right = 0;
     int number = 0;
-    char flag = 0;
+    char flag = false;
     while(popForward(deque,&element))
     {
         if (!pushForward(&temp,element))
@@ -154,7 +191,7 @@ char swapElements(deque *deque, int l, int r)//меняю 2 элемента м�
         if (number == r)
         {
             right = element;
-            flag = 1;
+            flag = true;
             break;
         }
         number++;
@@ -162,23 +199,18 @@ char swapElements(deque *deque, int l, int r)//меняю 2 элемента м�
 
     while(popForward(&temp,&element))
     {
-        if (flag == 1 && number == l)
+        if (flag == true && number == l)
             element = right;
-        else if (flag == 1 && number == r)
+        else if (flag == true && number == r)
             element = left;
         if (!pushForward(deque,element))
         {
             clearDeque(&temp);
-            return(0);
+            return(false);
         }
         number--;
     }
     return(flag);
 }
 
-void clearDeque(deque *deque)
-{
-    while (!empty(deque))
-        deleteNode(deque, 'f');
-}
 

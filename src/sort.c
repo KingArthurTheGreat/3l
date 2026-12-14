@@ -4,48 +4,45 @@
 void bubbleSort(deque *deque)
 {
     int i = 0;
-    int len = 0;
+    int count = 0;
     int first,second;
-    char flag = 1;
     while(getElement(deque, i+1 ,&second))
     {
-        len++;
+        count++;
         i++;
     }
-    while(flag)
+    while(count!=0)
     {
-        flag = 0;
         i=0;
         getElement(deque,i,&first);
-        while(i < len && getElement(deque, i+1 ,&second))
+        while(i < count && getElement(deque, i+1 ,&second))
         {
             if(first>second)
             {
                 swapElements(deque,i,i+1);
-                flag = 1;
             }
             else
                 first=second;
             i++;
         }
-        len--;
+        count--;
     }
 }
 
-static char heapify(deque *deque, int root, int count)
+static void heapify(deque *deque, int root, int count)
 {
     while (root < count / 2)
     {
         int child = 2 * root + 1;
         int rootValue, childValue;
-        if (!getElement(deque, root, &rootValue) || !getElement(deque, child, &childValue))
-            return 0;
+        getElement(deque, root, &rootValue);
+        getElement(deque, child, &childValue);
 
         if (child + 1 < count)
         {
             int rightValue;
-            if (!getElement(deque, child + 1, &rightValue))
-                return 0;
+            getElement(deque, child + 1, &rightValue);
+
             if (rightValue > childValue)
             {
                 child++;
@@ -55,35 +52,27 @@ static char heapify(deque *deque, int root, int count)
 
         if (rootValue >= childValue)
             break;
-        if (!swapElements(deque, root, child))
-            return 0;
+        swapElements(deque, root, child);
         root = child;
     }
-
-    return 1;
 }
 
-char heapSort(deque *deque)
+void heapSort(deque *deque)
 {
-    if (!deque)
-        return 0;
-
     int count = 0;
     int value;
+
     while (getElement(deque, count, &value))
     {
-        if (count == INT_MAX)
-            return 0;
         count++;
     }
 
     for (int parent = count / 2; parent > 0; parent--)
-        if (!heapify(deque, parent - 1, count))
-            return 0;
+        heapify(deque, parent - 1, count);
 
     for (int end = count - 1; end > 0; end--)
-        if (!swapElements(deque, 0, end) || !heapify(deque, 0, end))
-            return 0;
-
-    return 1;
+    {
+        swapElements(deque, 0, end);
+        heapify(deque, 0, end);
+    }
 }

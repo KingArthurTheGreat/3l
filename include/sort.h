@@ -3,6 +3,6 @@
 
 #include "deque.h"
 void bubbleSort(deque*deque);
-char heapSort(deque *deque);
+void heapSort(deque *deque);
 
 #endif

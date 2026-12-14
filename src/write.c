@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
 #include <limits.h>
 #include <ctype.h>
 #include <time.h>
@@ -96,6 +98,36 @@ int writeToDeque(deque *deque, FILE *stream)
     }
 
     return hasNumber;
+}
+
+char *StringIzDeque(deque *deque)
+{
+    if (deque == NULL)
+        return NULL;
+
+    int len = 0;
+    char *str =(char*)malloc(2);
+    if (str == NULL)
+        return NULL;
+
+    int el;
+    for (int i = 0; getElement(deque, i, &el); i++)
+    {
+        char *format = i ? " %d" : "%d";//чтоб первое число без пробела было
+        int n = snprintf(NULL, 0, format, el);
+        char *temp = (char*)realloc(str, len + n + 2);
+        if (temp == NULL)
+        {
+            free(str);
+            return NULL;
+        }
+        str = temp;
+        snprintf(str + len, n + 1, format, el);
+        len += n;
+    }
+    str[len] = '\n';
+    str[len + 1] = '\0';
+    return str;
 }
 
 void writeFromDeque(deque *deque, FILE *stream)

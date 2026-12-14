@@ -1,30 +1,18 @@
-IDIR = include
-SDIR = src
-CC = clang
-CFLAGS = -Wall -Wextra -I$(IDIR)
-BIN = lab3
-ODIR = compield
+.PHONY: all clean cleanlogs
+all: lab3
 
-_DEPS = deque.h write.h sort.h launch.h
-DEPS = $(patsubst %,$(IDIR)/%,$(_DEPS))
-_OBJ = main.o deque.o sort.o write.o launch.o
-OBJ = $(patsubst %,$(ODIR)/%,$(_OBJ))
+compield/%.o: src/%.c include/deque.h include/write.h include/sort.h include/launch.h
+	mkdir -p compield
+	clang -c -o $@ $< -Wall -Wextra -I include
 
-all: $(BIN)
-
-$(ODIR)/%.o: $(SDIR)/%.c $(DEPS)
-	mkdir -p $(ODIR)
-	$(CC) -c -o $@ $< $(CFLAGS)
-
-$(BIN): $(OBJ) | logs
-	$(CC) -o $@ $^
+lab3: compield/main.o compield/deque.o compield/sort.o compield/write.o compield/launch.o | logs
+	clang -o $@ $^
 
 logs:
 	mkdir -p logs
 
-.PHONY: all clean cleanlogs
 clean:
-	rm -f $(BIN) $(OBJ)
+	rm -f lab3 compield/*.o
 
 cleanlogs:
 	rm -f logs/*.txt

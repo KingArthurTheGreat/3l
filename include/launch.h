@@ -1,5 +1,6 @@
 #ifndef LAUNCH_H
 #define LAUNCH_H
-int askToContinue(void);
+#include <stdbool.h>
+bool askToContinue(void);
 
 #endif

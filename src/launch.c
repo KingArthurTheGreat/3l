@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "launch.h"
 #include "write.h"
-int askToContinue(void)
+bool askToContinue(void)
 {
     while (1)
     {
@@ -10,7 +10,7 @@ int askToContinue(void)
         int fs = getchar();
 
         if (fs == EOF)
-            return 0;
+            return false;
 
         if (fs == '\n')
         {
@@ -23,10 +23,10 @@ int askToContinue(void)
         if (ss == '\n' || ss == EOF)
         {
             if (fs == 'y' || fs == 'Y')
-                return 1;
+                return true;
 
             if (fs == 'n' || fs == 'N')
-                return 0;
+                return false;
         }
         else
             CursorToEndOfLine(stdin);
