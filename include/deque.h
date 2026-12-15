@@ -14,12 +14,12 @@ bool empty(deque *deque);
 bool pushBack(deque *deque, int a);
 bool pushForward(deque *deque, int a);
 
-bool popBack(deque *deque,int*a);
-bool popForward(deque *deque,int*a);
+bool popBack(deque *deque, int*a);
+bool popForward(deque *deque, int*a);
 
-bool getElement(deque *deque, int number, int *el);
+// bool getElement(deque *deque, int number, int *el);
 
-bool swapElements(deque *deque, int l, int r);
+// bool swapElements(deque *deque, int l, int r);
 void clearDeque(deque *deque);
 
 #endif

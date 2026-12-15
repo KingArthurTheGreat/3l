@@ -35,7 +35,7 @@ int main(int argc, char *argv[])
                 return 1;
             }
 
-            char *line = StringIzDeque(d);
+            char *line = StringFromDeque(d);
             if (line == NULL || fputs(line, stream) == EOF)
             {
                 free(line);
@@ -45,9 +45,9 @@ int main(int argc, char *argv[])
             }
             free(line);
 
-            bubbleSort(d);
+            heapSort(d);
 
-            line = StringIzDeque(d);
+            line = StringFromDeque(d);
             if (line == NULL || fputs(line, stream) == EOF)
             {
                 free(line);
@@ -92,7 +92,7 @@ int main(int argc, char *argv[])
             }
             free(line);
 
-            if (ferror(stream))//чтоб папку не читало. Анекдот в чем отличие порта сигар от сироты. Порт сигар без Папирос а сирота и без мамы рос и без папирос
+            if (ferror(stream))//чтоб папку не читало.
             {
                 puts("Ошибка чтения файла.");
                 fclose(stream);

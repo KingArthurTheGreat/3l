@@ -18,7 +18,10 @@ deque *createDeque(void)
 {
     deque *d =(deque *)malloc(sizeof(*d));
     if (d == NULL)
-        return NULL;
+    {
+        puts("АЛАРМ, ПАМЯТЬ КАПУТ");
+        exit(1);
+    }
 
     d->first_node = NULL;
     d->last_node = NULL;
@@ -148,69 +151,69 @@ bool popBack(deque *deque,int* a)//0 если пустой, 1 если верн�
     return true;
 }
 
-bool getElement(deque*deque, int number, int* el)//получаем значение элемента по номеру. если номер от 0 до размера дэка то 1, иначе 0(отриц номер и т.п)
-{
-    char flag = true;
-    struct deque temp = {0};
-    int element;
-    while(number > 0 && popForward(deque,&element))
-    {
-        pushBack(&temp,element);
-        number--;
-    }
+// bool getElement(deque*deque, int number, int* el)//получаем значение элемента по номеру. если номер от 0 до размера дэка то 1, иначе 0(отриц номер и т.п)
+// {
+//     char flag = true;
+//     struct deque temp = {0};
+//     int element;
+//     while(number > 0 && popForward(deque,&element))
+//     {
+//         pushBack(&temp,element);
+//         number--;
+//     }
 
-    if(number == 0 && !empty(deque))
-        *el = deque->first_node->data;
-    else
-        flag = false;
+//     if(number == 0 && !empty(deque))
+//         *el = deque->first_node->data;
+//     else
+//         flag = false;
 
-    while(popBack(&temp,&element))
-        pushForward(deque,element);
+//     while(popBack(&temp,&element))
+//         pushForward(deque,element);
 
-    return(flag);
-}
+//     return(flag);
+// }
 
-bool swapElements(deque *deque, int l, int r)//меняю 2 элемента местами
-{
-    if (empty(deque) || l > r || l < 0)
-        return(false);
+// bool swapElements(deque *deque, int l, int r)//меняю 2 элемента местами
+// {
+//     if (empty(deque) || l > r || l < 0)
+//         return(false);
 
-    struct deque temp = {0};
-    int element, left = 0, right = 0;
-    int number = 0;
-    char flag = false;
-    while(popForward(deque,&element))
-    {
-        if (!pushForward(&temp,element))
-        {
-            pushForward(deque,element);
-            break;
-        }
-        if (number == l)
-            left = element;
-        if (number == r)
-        {
-            right = element;
-            flag = true;
-            break;
-        }
-        number++;
-    }
+//     struct deque temp = {0};
+//     int element, left = 0, right = 0;
+//     int number = 0;
+//     char flag = false;
+//     while(popForward(deque,&element))
+//     {
+//         if (!pushForward(&temp,element))
+//         {
+//             pushForward(deque,element);
+//             break;
+//         }
+//         if (number == l)
+//             left = element;
+//         if (number == r)
+//         {
+//             right = element;
+//             flag = true;
+//             break;
+//         }
+//         number++;
+//     }
 
-    while(popForward(&temp,&element))
-    {
-        if (flag == true && number == l)
-            element = right;
-        else if (flag == true && number == r)
-            element = left;
-        if (!pushForward(deque,element))
-        {
-            clearDeque(&temp);
-            return(false);
-        }
-        number--;
-    }
-    return(flag);
-}
+//     while(popForward(&temp,&element))
+//     {
+//         if (flag == true && number == l)
+//             element = right;
+//         else if (flag == true && number == r)
+//             element = left;
+//         if (!pushForward(deque,element))
+//         {
+//             clearDeque(&temp);
+//             return(false);
+//         }
+//         number--;
+//     }
+//     return(flag);
+// }
 
 

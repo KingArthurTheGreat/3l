@@ -5,7 +5,7 @@
 
 void CursorToEndOfLine(FILE *stream);
 int writeToDeque(deque *deque, FILE *stream);
-char *StringIzDeque(deque *deque);
+char *StringFromDeque(deque *deque);
 void writeFromDeque(deque *deque, FILE *stream);
 
 FILE *createFile(void);

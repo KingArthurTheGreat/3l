@@ -1,12 +1,14 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdint.h>
 #include <limits.h>
 #include <ctype.h>
 #include <time.h>
+
 #include "deque.h"
 #include "write.h"
+
 #define FILE_NAME_SIZE 64
+#define STRING_SIZE 120002//край 10000 символов, типа инт, максимум инт содержит 12 символов с -,+ пробелы между ними; +\n + \0
 
 void CursorToEndOfLine(FILE *stream)
 {
@@ -100,44 +102,63 @@ int writeToDeque(deque *deque, FILE *stream)
     return hasNumber;
 }
 
-char *StringIzDeque(deque *deque)
+char *StringFromDeque(deque *deque)
 {
     if (deque == NULL)
         return NULL;
 
-    int len = 0;
-    char *str =(char*)malloc(2);
+    char *str = (char*)malloc(STRING_SIZE);
     if (str == NULL)
         return NULL;
 
-    int el;
-    for (int i = 0; getElement(deque, i, &el); i++)
+    struct deque *temp = createDeque();
+    if (temp == NULL)
     {
-        char *format = i ? " %d" : "%d";//чтоб первое число без пробела было
-        int n = snprintf(NULL, 0, format, el);
-        char *temp = (char*)realloc(str, len + n + 2);
-        if (temp == NULL)
+        free(str);
+        return NULL;
+    }
+
+    int el;
+    int len = 0;
+    while (popForward(deque, &el))
+    {
+        pushBack(temp, el);
+        int available = STRING_SIZE - len - 1;
+        int n = snprintf(str + len, available, "%d ", el);
+        if (n >= available)
         {
             free(str);
-            return NULL;
+            str = NULL;
+            break;
         }
-        str = temp;
-        snprintf(str + len, n + 1, format, el);
         len += n;
     }
-    str[len] = '\n';
-    str[len + 1] = '\0';
+
+    while (popBack(temp, &el))
+        pushForward(deque, el);
+    destroyDeque(temp);
+
+    if (str != NULL)
+    {
+        str[len] = '\n';
+        str[len + 1] = '\0';
+    }
     return str;
 }
 
 void writeFromDeque(deque *deque, FILE *stream)
 {
-    int i = 0;
+    struct deque *temp = createDeque();
+    if (temp == NULL)
+        return;
+
     int el;
-    while (getElement(deque, i, &el))
+    while (popForward(deque, &el))
     {
         fprintf(stream,"%d ",el);
-        i++;
+        pushBack(temp, el);
     }
-    fputc('\n',stream);
+    while (popBack(temp, &el))
+        pushForward(deque, el);
+    destroyDeque(temp);
 }
