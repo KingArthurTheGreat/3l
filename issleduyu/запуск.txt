@@ -1,1 +1,1 @@
-clang -I include issleduyu/benchmark.c src/deque.c src/sort.c src/write.c -o secundomer
+clang -I include issleduyu/zasekayuwremya.c src/deque.c src/sort.c src/write.c -o secundomer

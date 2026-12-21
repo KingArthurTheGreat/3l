@@ -46,7 +46,7 @@ bool benchmark(char *filename, FILE *output)
 
 int main(void)
 {
-    int sizes[] = {5, 10, 15, 20, 25, 50, 75, 100, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000, 8000, 9000, 10000};
+    int sizes[] = {5, 10, 15, 20, 25, 50, 75, 100, 200, 300, 400, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000, 6500, 7000, 7500, 8000, 8500, 9000, 9500, 10000, 10500, 11000, 11500, 12000, 12500, 13000, 13500, 14000, 14500, 15000};
     char filename[64];
     char *folder = "issleduyu/random";
     FILE *output = fopen("issleduyu/results.txt", "w");
@@ -58,7 +58,7 @@ int main(void)
             return 1;
     }
 
-    for (int i = 0; i < sizeof(sizes) / sizeof(sizes[0]); i++)
+    for (int i = 0; i < (int)(sizeof(sizes) / sizeof(sizes[0])); i++)
     {
         snprintf(filename, sizeof(filename), "%s/%d.txt", folder, sizes[i]);
         if (!benchmark(filename, output))
